@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "types": ["react-dom"]
+  },
+  "typeAcquisition": {
+    "enable": false
+  },
+  "include": ["src"]
+}
