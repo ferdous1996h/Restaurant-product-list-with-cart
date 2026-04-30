@@ -20,7 +20,7 @@ export default function CartItem({ name, value }) {
           handleDelete(name);
         }}
       >
-        <img src="/public/assets/images/icon-remove-item.svg" alt="" />
+        <img src="/assets/images/icon-remove-item.svg" alt="" />
       </button>
     </section>
   );
