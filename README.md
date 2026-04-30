@@ -1,6 +1,7 @@
 # Restaurant Product list with cart solution
 
-This is a solution to the [Product list with cart challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/product-list-with-cart-5MmqLVAp_d).
+This is a solution to the
+[Product list with cart challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/product-list-with-cart-5MmqLVAp_d).
 
 ## Table of contents
 
@@ -11,12 +12,6 @@ This is a solution to the [Product list with cart challenge on Frontend Mentor](
 - [My process](#my-process)
   - [Built with](#built-with)
   - [What I learned](#what-i-learned)
-  - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
-  - [AI Collaboration](#ai-collaboration)
-- [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
 
 ## Overview
 
@@ -28,13 +23,13 @@ Users should be able to:
 - Increase/decrease the number of items in the cart
 - See an order confirmation modal when they click "Confirm Order"
 - Reset their selections when they click "Start New Order"
-- View the optimal layout for the interface depending on their device's screen size
+- View the optimal layout for the interface depending on their device's screen
+  size
 - See hover and focus states for all interactive elements on the page
 
 ### Screenshot
 
 ![screenShoot](/public/assets/Screenshot/Screenshot.png)
-
 
 ### Links
 
@@ -50,9 +45,14 @@ Users should be able to:
 - CSS Grid
 - Mobile-first workflow
 - [React](https://reactjs.org/) - JS library
-- [Next.js](https://nextjs.org/) - React framework
-
+- **_useContext_** hook
+- createPortal method from react
 
 ### What I learned
 
-
+- how to use useContext in react children and share data between the childrens
+- how to use **_useRef_** to render the useEffect after first render
+- use Object method to update and delete data from state
+- use callback function to return data to parent
+- dynamic object property existance check using 'object[variable]===undefined'  method
+- Math.max(prev-1,0) method to prevent accidental negative cart value

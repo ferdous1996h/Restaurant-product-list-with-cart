@@ -29,7 +29,7 @@ const Cart = function () {
               <h1>${netBill.reduce((a, c) => a + c, 0).toFixed(2, 0)}</h1>
             </div>
             <div className="envMSG">
-              <img src="/public/assets/images/icon-carbon-neutral.svg" alt="" />
+              <img src="/assets/images/icon-carbon-neutral.svg" alt="" />
               <p>This is a carbon-neutral delivery</p>
             </div>
             <button className="confirmBTN" onClick={() => setIsModalOpen(true)}>
@@ -40,7 +40,7 @@ const Cart = function () {
           <>
             <div className="cartImage">
               <img
-                src="/public/assets/images/illustration-empty-cart.svg"
+                src="/assets/images/illustration-empty-cart.svg"
                 alt=""
               />
             </div>

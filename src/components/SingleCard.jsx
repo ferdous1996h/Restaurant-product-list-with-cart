@@ -6,10 +6,12 @@ export default function SingleCard({ name, image, category, price }) {
   const initialStart = useRef(true);
   const { handleSelect, cartObj } = useContext(CartContext);
   useEffect(() => {
+    // use **_useRef_** to render the useeffect after first render
     if (initialStart.current) {
       initialStart.current = false;
       return;
     }
+    //
     if (cartObj[name] === undefined) {
       setOnCart(false);
       setCartNum(0);
@@ -31,7 +33,7 @@ export default function SingleCard({ name, image, category, price }) {
               }}
             >
               <img
-                src="../../public/assets/images/icon-decrement-quantity.svg"
+                src="/assets/images/icon-decrement-quantity.svg"
                 alt=""
               />
             </div>
@@ -43,7 +45,7 @@ export default function SingleCard({ name, image, category, price }) {
               }}
             >
               <img
-                src="/public/assets/images/icon-increment-quantity.svg"
+                src="/assets/images/icon-increment-quantity.svg"
                 alt=""
               />
             </div>
@@ -56,7 +58,7 @@ export default function SingleCard({ name, image, category, price }) {
               setCartNum(1);
             }}
           >
-            <img src="/public/assets/images/icon-add-to-cart.svg" alt="" />
+            <img src="/assets/images/icon-add-to-cart.svg" alt="" />
             <p>Add to Cart</p>
           </button>
         )}

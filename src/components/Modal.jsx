@@ -10,7 +10,7 @@ export default function Modal({  netBill }) {
     <div className="UPPERwrapper">
       <div className="mainModal">
         <div className="modalCloseSec">
-          <img src="/public/assets/images/icon-order-confirmed.svg" alt="" />
+          <img src="/assets/images/icon-order-confirmed.svg" alt="" />
           <button className="closeBTN" onClick={() => setIsModalOpen(false)}>
             ❌
           </button>
