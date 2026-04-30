@@ -1,7 +1,5 @@
 import React from 'react';
-const { default: data } = await import('./../data.json', {
-  assert: { type: 'json' },
-});
+import data from '../data.json'
 export default function ModalCartItem({ value, name }) {
   const singleNet = value.price * value.count;
   return (

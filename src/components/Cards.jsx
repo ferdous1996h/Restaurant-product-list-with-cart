@@ -1,8 +1,6 @@
 import React from 'react';
 import SingleCard from './SingleCard';
-const { default: data } = await import('./../data.json', {
-  assert: { type: 'json' },
-});
+import data from '../data.json'
 console.log(data);
 export default function Cards() {
   return (
