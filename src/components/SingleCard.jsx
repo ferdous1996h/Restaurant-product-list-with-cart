@@ -1,52 +1,33 @@
-import { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect, useRef } from 'react';
 import { CartContext } from '../context/CartContext';
 export default function SingleCard({ name, image, category, price }) {
   const [onCart, setOnCart] = useState(false);
   const [cartNum, setCartNum] = useState(0);
-  const {
-    handleSelect,
-    cartClearN,
-    clearNumber,
-    handleDelete,
-    setClearNumber,
-    cartObj,
-  } = useContext(CartContext);
+  const initialStart = useRef(true);
+  const { handleSelect, cartObj } = useContext(CartContext);
   useEffect(() => {
-    if (name === cartClearN) {
-      setCartNum(0);
-      setOnCart(false);
+    if (initialStart.current) {
+      initialStart.current = false;
+      return;
     }
-  }, [clearNumber]);
-
+    if (cartObj[name] === undefined) {
+      setOnCart(false);
+      setCartNum(0);
+    }
+  }, [cartObj, name]);
+  useEffect(() => {
+    handleSelect({ name, count: cartNum, price });
+  }, [cartNum]);
   return (
     <div className="single_Card">
       <div className="pic">
         <img src={image.desktop} alt="" />
-        <button
-          className="single_Card--addCart"
-          onClick={() => {
-            setOnCart(true);
-            setCartNum(prev => prev + 1);
-          }}
-        >
-          <img src="/public/assets/images/icon-add-to-cart.svg" alt="" />
-          <p>Add to Cart</p>
-        </button>
         {onCart ? (
           <button className="stCartAdd">
             <div
               className="decrement"
               onClick={() => {
-                setCartNum(prev => {
-                  if (prev === 1) {
-                    handleDelete(name);
-                    setClearNumber(prev => prev + 1);
-                    setOnCart(false);
-                    return 0;
-                  }
-                  return prev - 1;
-                });
-                handleSelect({ name, count: cartNum - 1, price });
+                setCartNum(prev => Math.max(prev - 1, 0));
               }}
             >
               <img
@@ -59,7 +40,6 @@ export default function SingleCard({ name, image, category, price }) {
               className="increment"
               onClick={() => {
                 setCartNum(prev => prev + 1);
-                handleSelect({ name, count: cartNum + 1, price });
               }}
             >
               <img
@@ -73,8 +53,7 @@ export default function SingleCard({ name, image, category, price }) {
             className="single_Card--addCart"
             onClick={() => {
               setOnCart(true);
-              setCartNum(prev => prev + 1);
-              handleSelect({ name, count: cartNum + 1, price });
+              setCartNum(1);
             }}
           >
             <img src="/public/assets/images/icon-add-to-cart.svg" alt="" />

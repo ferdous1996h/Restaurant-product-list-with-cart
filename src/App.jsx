@@ -1,18 +1,21 @@
 import Cards from './components/Cards';
 import Cart from './components/Cart';
-import Modal from './components/Modal';
 import { CartContext } from './context/CartContext';
 import { useState } from 'react';
 export default function App() {
   const [cartObj, setCartObj] = useState({});
-  const [cartClearN, setCartClearN] = useState(null);
-  const [clearNumber, setClearNumber] = useState(0);
-
+  const [isModalOpen, setIsModalOpen]=useState(false);
   function handleSelect(data) {
-    console.log(data);
     const { name, count, price } = data;
-    setCartObj(prev => ({ ...prev, [name]: { count, price } }));
-    // console.log(cartObj);
+    if (count === 0) {
+      setCartObj(prev => {
+        const newInfo = { ...prev };
+        delete newInfo[name];
+        return newInfo;
+      });
+    } else {
+      setCartObj(prev => ({ ...prev, [name]: { count, price } }));
+    }
   }
   function handleDelete(data) {
     setCartObj(prev => {
@@ -20,8 +23,6 @@ export default function App() {
       delete newInfo[data];
       return newInfo;
     });
-
-    setCartClearN(data);
   }
   return (
     <CartContext.Provider
@@ -29,10 +30,9 @@ export default function App() {
         handleSelect,
         cartObj,
         handleDelete,
-        cartClearN,
-        clearNumber,
         setCartObj,
-        setClearNumber,
+        isModalOpen,
+        setIsModalOpen,
       }}
     >
       <h1 className="title">Desserts</h1>

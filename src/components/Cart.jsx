@@ -1,11 +1,9 @@
-import { useState, useContext, Fragment } from 'react';
+import {  useContext, Fragment } from 'react';
 import { CartContext } from '../context/CartContext';
 import CartItem from './CartItem';
 import Modal from './Modal';
 const Cart = function () {
-  const { cartObj } = useContext(CartContext);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  console.log(Object.keys(cartObj).length);
+  const { cartObj,  setIsModalOpen } = useContext(CartContext);
   const netBill = Object.entries(cartObj).map(
     ([key, value]) => value.price * value.count
   );
@@ -51,8 +49,6 @@ const Cart = function () {
         )}
       </section>
       <Modal
-        isModalOpen={isModalOpen}
-        setIsModalOpen={setIsModalOpen}
         netBill={netBill}
       />
     </>

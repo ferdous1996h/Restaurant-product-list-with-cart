@@ -2,7 +2,7 @@ import { CartContext } from '../context/CartContext';
 import { useContext } from 'react';
 export default function CartItem({ name, value }) {
   const singleNet = value.price * value.count;
-  const { handleDelete, setClearNumber } = useContext(CartContext);
+  const { handleDelete } = useContext(CartContext);
   return (
     <section className="cartCalc">
       <div className="cartItem">
@@ -17,7 +17,7 @@ export default function CartItem({ name, value }) {
       <button
         className="cartItem_DLT"
         onClick={() => {
-          (handleDelete(name), setClearNumber(prev => prev + 1));
+          handleDelete(name);
         }}
       >
         <img src="/public/assets/images/icon-remove-item.svg" alt="" />

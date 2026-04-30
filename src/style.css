@@ -232,7 +232,7 @@ body,
   background-color: var(--Rose_100);
   border-radius: 22px;
   width: 550px;
-  height: 550px;
+  min-height: 550px;
   /* position: relative; */
   top: 50%;
   left: 50%;
@@ -275,6 +275,20 @@ body,
 }
 .modalNewOrderReset:active{
   scale: .9777;
+}
+.closeBTN{
+  border: none;
+  cursor: pointer;
+  background-color: rgba(139, 203, 255, 0.219);
+  border-radius: 500px;
+  width: 40px;
+  height: 40px;
+}
+.closeBTN:hover{
+  background-color: rgba(139, 203, 255, 0.507);
+}
+.closeBTN:active{
+  scale: .9578;
 }
 @media (min-width:445px) {
  .allCARD{

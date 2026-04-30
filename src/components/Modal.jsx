@@ -1,11 +1,10 @@
 import { createPortal } from 'react-dom';
 import { useContext, Fragment } from 'react';
-
-import Cart from './Cart';
 import ModalCartItem from './ModalCartItem';
 import { CartContext } from '../context/CartContext';
-export default function Modal({ isModalOpen, setIsModalOpen, netBill }) {
-  const { cartObj, setClearNumber, setCartObj } = useContext(CartContext);
+export default function Modal({  netBill }) {
+  const { cartObj, setCartObj, isModalOpen, setIsModalOpen } =
+    useContext(CartContext);
   if (!isModalOpen) return null;
   return createPortal(
     <div className="UPPERwrapper">
